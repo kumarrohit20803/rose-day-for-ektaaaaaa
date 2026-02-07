@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ekta 🌹</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;500&display=swap');
+
+        :root {
+            --primary-red: #d63031;
+            --soft-pink: #fd79a8;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d0d0d 100%);
+            color: white;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .fade-in { animation: fadeIn 1.5s ease-in forwards; opacity: 0; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1, .romantic-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--soft-pink);
+        }
+
+        p { line-height: 1.8; font-size: 1.05rem; margin-bottom: 30px; font-weight: 300; }
+
+        .btn {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            transition: all 0.2s ease-out; /* Smooth slide effect */
+        }
+
+        .btn-yes {
+            background-color: var(--primary-red);
+            color: white;
+            box-shadow: 0 4px 15px rgba(214, 48, 49, 0.4);
+        }
+
+        .btn-no {
+            background-color: #3d3d3d;
+            color: #ffffff;
+            position: absolute; /* Needed for free movement */
+        }
+
+        .step { display: none; }
+        .step.active { display: block; }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            position: relative;
+            min-height: 80px;
+        }
+
+        #promise-window {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(10, 10, 10, 0.98);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 30px;
+            text-align: center;
+        }
+
+        #video-container {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: black;
+            z-index: 3000;
+        }
+
+        iframe { width: 100%; height: 100%; border: none; }
+    </style>
+</head>
+<body>
+
+    <div id="landing-page" class="container step active fade-in">
+        <h1 class="romantic-text">To Someone Special...</h1>
+        <p>
+            Roses are admired for their fragrance, beauty, and perfection. 
+            But even the most perfect roses fade with time. ✨<br><br>
+            You are different: <br>
+            <strong>Softer</strong> than fragrance, <strong>stronger</strong> than beauty, and <strong>rarer</strong> than perfection. ♾️<br><br>
+            That’s why I’m not giving you a rose this year. A rose isn't special enough for you. 
+            But since it's Rose Day... maybe you could accept one small rose, just for today? 🌹
+        </p>
+        <button class="btn btn-yes" onclick="showStep(2)">Accept my rose 🌹</button>
+    </div>
+
+    <div id="question-page" class="container step">
+        <h1 class="romantic-text">Will you accept my virtual rose?</h1>
+        <p>Try pressing No if you can… if you dare 😘😏<br>otherwise don’t reject this rose 😊</p>
+        <div class="button-group" id="main-group">
+            <button class="btn btn-yes" id="yesBtn" onclick="triggerPromise()">Yes 💖</button>
+            <button class="btn btn-no" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="promise-window" class="fade-in">
+        <h1 class="romantic-text">My Promise to You</h1>
+        <p style="font-size: 1.2rem; max-width: 500px; line-height: 2;">
+            I promise you, <strong>Ekta</strong>, nothing is more special than you. ❤️<br>
+            I really love you. 💫 <br>
+            I don’t always know how to show it perfectly... <br>
+            But I promise I will not fade away like a good moment. <br>
+            If you keep me, I am forever yours. ♾️
+        </p>
+    </div>
+
+    <div id="video-container">
+        <iframe id="videoPlayer" src="https://drive.google.com/file/d/1i6KVyhj-LxB9KPO1JKPFQ6yNIBpiZege/preview"></iframe>
+    </div>
+
+    <script>
+        function showStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            if(stepNumber === 2) document.getElementById('question-page').classList.add('active');
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        
+        // The "Impossible Run" Logic
+        const runaway = () => {
+            // Calculate a random position anywhere on the screen
+            // We subtract button width/height to keep it within view
+            const padding = 50;
+            const newX = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
+            const newY = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+            noBtn.style.zIndex = '9999';
+        };
+
+        // Triggers the run when the mouse gets close or clicks
+        noBtn.addEventListener('mouseenter', runaway);
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            runaway();
+        });
+        
+        // Mobile Support: Runs away when touched
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            runaway();
+        });
+
+        function triggerPromise() {
+            document.getElementById('promise-window').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('promise-window').style.display = 'none';
+                document.getElementById('video-container').style.display = 'block';
+            }, 12000); 
+        }
+    </script>
+</body>
+</html>
